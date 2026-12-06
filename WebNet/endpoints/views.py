@@ -11,25 +11,22 @@ import json
 def endpoint_view(request, uuid):
     endpoint = get_object_or_404(Endpoint, endpoint_id=uuid)
 
+    data = {}
+
     if request.method == "POST":
         data = json.loads(request.body)
-        event = Event.objects.create(
-            endpoint=endpoint,
-            request_type=request.method,
-            data=data
-        )
-        return JsonResponse({
-            "message": "Webhook received!",
-            "method": request.method
-        })
     event = Event.objects.create(
-            endpoint=endpoint,
-            request_type=request.method,
-        )
-    return JsonResponse({
-        "message": "Endpoint is active"
-    })
+        endpoint=endpoint,
+        request_type=request.method,
+        data=data
+    )
+    all_events = Event.objects.filter(endpoint=endpoint).order_by("-received_at")
+    recent_event = all_events.first()
 
+    
+    return render(request, 'endpoints/request.html',
+                  {'recent_event':recent_event,
+                'all_events':all_events})
 
     
 

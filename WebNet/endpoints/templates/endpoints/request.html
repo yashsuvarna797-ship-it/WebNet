@@ -1,10 +1,29 @@
 {% block content %}
 
-name = {{ endpoint.name }}
-endpoint id = {{ endpoint.endpoint_id }}
-created at = {{ endpoint.created_at }}
-user = {{ endpoint.is_active }}
-is active = {{ endpoint.is_active }}
+{% for event in all_events %}
+    <p>{{ event.id }} - {{ event.request_type }}</p>
+    <pre>{{ event.data }}</pre>
+{% empty %}
+    <p>No events found.</p>
+{% endfor %}
 
+{% if recent_event %}
+<h1>Recent Event</h1>
+<ul>
+    <li>
+        Id - {{recent_event.id}}
+    </li>
+    <li>
+        Request type - {{recent_event.request_type}}
+    </li>
+    <li>
+        Received at - {{recent_event.received_at}}
+    </li>
+    <li>
+        Body - {{recent_event.data}}
+    </li>
+
+</ul>
+{% endif %}
 
 {% endblock %}
