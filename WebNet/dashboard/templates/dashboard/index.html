@@ -3,4 +3,10 @@
     <h1>WELCOME TO WEBNET</h1>
     <h2>This is dummy frontend</h2>
     <h2>your url {{ endpoint_url }}</h2>  
+    {% if user.is_authenticated %}
+        <p>Welcome {{user.username}}</p>
+        <a href="{% url 'accounts:logout' %}">logout</a>
+    {% else %}
+    <a href="{% url 'accounts:login' %}">login</a>
+    {% endif %}
 {% endblock %}
