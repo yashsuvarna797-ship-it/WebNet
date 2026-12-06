@@ -22,7 +22,10 @@ def endpoint_view(request, uuid):
             "message": "Webhook received!",
             "method": request.method
         })
-
+    event = Event.objects.create(
+            endpoint=endpoint,
+            request_type=request.method,
+        )
     return JsonResponse({
         "message": "Endpoint is active"
     })
