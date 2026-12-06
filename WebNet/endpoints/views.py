@@ -1,16 +1,12 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Endpoint
+from django.shortcuts import get_object_or_404
 
-def create_url_view(request):
-    uuid = Endpoint.objects.create()
-    return HttpResponse(f"https://webnet.com/{uuid.endpoint_id}")
+def endpoint_view(request, uuid):
+    endpoint = get_object_or_404(Endpoint, endpoint_id=uuid)
+    return render(request, 'endpoints/request.html', {'endpoint':endpoint})   
 
-def validate_url_view(request, endpoint_id):
-    endpoint = Endpoint.objects.filter(endpoint_id=endpoint_id)
-    if endpoint:
-        return HttpResponse("Exists")
-    return HttpResponse("Doesn't Exists")
 
 
     

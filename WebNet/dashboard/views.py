@@ -8,7 +8,7 @@ def index_view(request):
         return render(request, "dashboard/index.html", {"endpoint_url":endpoint_url})
     
     endpoint = endpoints_models.Endpoint.objects.create()
-    endpoint_url = f"https://webnet.com/{endpoint.endpoint_id}"
+    endpoint_url = f"https://127.0.0.1:8000/{endpoint.endpoint_id}/"
     request.session["endpoint_url"] = endpoint_url
     return render(request, "dashboard/index.html", {"endpoint_url":endpoint_url})
 
