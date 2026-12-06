@@ -11,7 +11,7 @@ class Event(models.Model):
     ]
     endpoint = models.ForeignKey(Endpoint, on_delete=models.CASCADE, related_name="endpoint")
 
-    http_request = models.CharField(max_length=20, choices=REQUEST_CHOICES, default='GET')
+    request_type = models.CharField(max_length=20, choices=REQUEST_CHOICES, default='GET')
 
     data = models.JSONField(default=dict)
     headers = models.JSONField(default=dict)
