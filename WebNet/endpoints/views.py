@@ -13,12 +13,17 @@ def endpoint_view(request, uuid):
 
     data = {}
 
+    header = dict(request.headers)
+    query_params = request.GET.dict()       
     if request.method == "POST":
         data = json.loads(request.body)
+
     event = Event.objects.create(
         endpoint=endpoint,
         request_type=request.method,
-        data=data
+        data=data,
+        header=header,
+        query_params=query_params
     )
     all_events = Event.objects.filter(endpoint=endpoint).order_by("-received_at")
     recent_event = all_events.first()
