@@ -140,3 +140,7 @@ MAILERS = {
 LOGIN_REDIRECT_URL = "dashboard:home"
 
 LOGOUT_REDIRECT_URL = "dashboard:home"
+
+GEOIP_PATH = BASE_DIR / 'geoip' 
+
+GEOIP_COUNTRY = "dbip-country-lite-2026-12.mmdb"
