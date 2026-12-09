@@ -1,7 +1,7 @@
 {% block content %}
 
 {% for event in all_events %}
-    <p>{{ event.id }} - {{ event.request_type }}</p>
+    <p><a href="{% url 'event_detail' event.endpoint.endpoint_id event.id %}">{{ event.id }}</a> - {{ event.request_type }}</p>
     <pre>{{ event.data }}</pre>
     <p>{{ event.country }}</p>
 {% empty %}

@@ -6,10 +6,8 @@ from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 from events.models import Event
 import json
-from django.contrib.gis.geoip2 import GeoIP2
-from django.conf import settings
-import geoip2.errors as geoip2_errors
-import ipaddress
+from . import utility
+from django.views.generic.detail import DetailView
 
 @csrf_exempt
 def endpoint_view(request, uuid):
@@ -20,19 +18,8 @@ def endpoint_view(request, uuid):
     header = dict(request.headers)
     query_params = request.GET.dict()   
     ip_address = request.META.get("REMOTE_ADDR")  
+    country = utility.get_country(ip_address)
 
-    if ip_address:
-        ip = ipaddress.ip_address(ip_address)
-        if ip.is_global: 
-            try:
-                g = GeoIP2(
-                    path=settings.GEOIP_PATH,
-                    country="dbip-country-lite-2026-12.mmdb"
-                )
-                country = g.country(ip_address)['country_name']
-
-            except geoip2_errors.AddressNotFoundError:
-                country = None
     
     if request.method in ["POST", "PUT", "PATCH"]:
         if request.content_type == "application/json":
@@ -63,6 +50,9 @@ def endpoint_view(request, uuid):
                   {'recent_event':recent_event,
                 'all_events':all_events})
 
-    
 
-# Create your views here.
+class EventDetailView(DetailView):
+    model = Event
+    template_name = "endpoints/request_detail.html"
+
+
