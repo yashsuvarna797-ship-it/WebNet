@@ -109,8 +109,8 @@ WebNet is also a practical backend development project focused on understanding:
 - [x] Django project setup
 - [x] PostgreSQL integration
 - [x] Initial account authentication workflows
-- [ ] Webhook endpoint management
-- [ ] Incoming webhook event processing
+- [x] Webhook endpoint management
+- [x] Incoming webhook event processing
 - [ ] Event inspection interface
 - [ ] Dashboard implementation
 - [ ] Testing and deployment
